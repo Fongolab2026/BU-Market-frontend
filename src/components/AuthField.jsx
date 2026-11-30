@@ -16,12 +16,13 @@ export default function AuthField({
   error,
   hint,
   endAdornment,
+  hideLabel = false,
   className = '',
   ...inputProps
 }) {
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
-      <label className="text-sm font-semibold text-base-content" htmlFor={id}>
+      <label className={`${hideLabel ? 'sr-only' : 'text-sm font-semibold text-base-content'}`} htmlFor={id}>
         {label}
       </label>
 

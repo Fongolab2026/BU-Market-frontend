@@ -12,6 +12,7 @@ import {
   ShoppingCart,
   Star,
   UsersRound,
+  WalletCards,
 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext.jsx";
 import WorkspaceShell from "../../../components/WorkspaceShell.jsx";
@@ -71,7 +72,10 @@ const buildGroups = ({ messages, notifications, rentalRequests }) => [
   },
   {
     section: "Compte",
-    items: [{ to: "/admin/profil", label: "Mon profil", icon: Settings }],
+    items: [
+      { to: "/portefeuille", label: "Mon portefeuille", icon: WalletCards },
+      { to: "/admin/profil", label: "Mon profil", icon: Settings },
+    ],
   },
 ];
 

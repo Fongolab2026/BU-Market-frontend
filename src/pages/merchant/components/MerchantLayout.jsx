@@ -11,6 +11,7 @@ import {
   ShoppingCart,
   Store,
   Users,
+  WalletCards,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext.jsx";
@@ -118,7 +119,10 @@ export function MerchantLayout() {
     },
     {
       section: "Compte",
-      items: [{ to: "/marchand/profil", label: "Paramètres du profil", icon: Settings }],
+      items: [
+        { to: "/portefeuille", label: "Mon portefeuille", icon: WalletCards },
+        { to: "/marchand/profil", label: "Paramètres du profil", icon: Settings },
+      ],
     },
   ];
 

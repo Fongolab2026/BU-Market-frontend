@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Building2, Clock, ShoppingBag, Sparkles } from 'lucide-react'
+import { ArrowRight, Building2, Clock, ShoppingBag } from 'lucide-react'
 import HeroSlideshow from '../../../components/HeroSlideshow.jsx'
 
 export default function HomeHero({ pendingHeight, showPendingBanner, showSeller, hasOpenRequest }) {
@@ -13,8 +13,7 @@ export default function HomeHero({ pendingHeight, showPendingBanner, showSeller,
         className="relative mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 pb-16 pt-16 transition-[padding] duration-300 ease-out motion-reduce:transition-none sm:px-6 md:pb-24 md:pt-24"
         style={showPendingBanner && pendingHeight ? { paddingTop: `${pendingHeight + 24}px` } : undefined}
       >
-        <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium backdrop-blur sm:text-sm">
-          <Sparkles size={16} className="text-accent" aria-hidden="true" />
+        <span className="animate-fade-up inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium backdrop-blur sm:text-sm">
           Nouvelle collection disponible
         </span>
 

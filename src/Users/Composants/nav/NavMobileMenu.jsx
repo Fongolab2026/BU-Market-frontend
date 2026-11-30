@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Bell, Heart, Package, Settings } from 'lucide-react'
+import { Bell, Heart, Package, Settings, WalletCards } from 'lucide-react'
 import { NAV_LINKS } from './navLinks.js'
 
 function MobileLink({ to, onClick, active, icon: Icon, children, badge, badgeClassName }) {
@@ -88,6 +88,16 @@ export default function NavMobileMenu({
               Mon compte
             </p>
             <ul className="grid gap-0.5 sm:grid-cols-2">
+              <li>
+                <MobileLink
+                  to="/portefeuille"
+                  onClick={onClose}
+                  active={isCurrentRoute('/portefeuille')}
+                  icon={WalletCards}
+                >
+                  Mon portefeuille
+                </MobileLink>
+              </li>
               <li>
                 <MobileLink
                   to="/favoris"

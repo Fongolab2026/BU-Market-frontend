@@ -3,11 +3,10 @@ import { Building2, CheckCircle2, Clock3, Eye, ImagePlus, Package, Pencil, Plus,
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { merchantShopService } from '../services/merchantShopService.js'
+import { merchantCategoryService } from '../../categories/services/merchantCategoryService.js'
 import { PageHeader, StatusBadge } from '../../../components/ui.jsx'
 import { ShopSkeleton } from '../../../../../components/skeletons'
 import ReviewSection from '../../../../../components/reviews/ReviewSection.jsx'
-
-const shopCategories = ['Alimentation', 'Mode & accessoires', 'Artisanat', 'Maison & décoration', 'Beauté & soins', 'Électronique']
 
 const statusMeta = {
   none: { label: 'Non créée' },
@@ -25,6 +24,7 @@ const formatDate = (value) => {
 
 export function MerchantShopPage() {
   const [shop, setShop] = useState(null)
+  const [shopCategories, setShopCategories] = useState([])
   const [loading, setLoading] = useState(true)
   const [isCreating, setIsCreating] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
@@ -32,13 +32,14 @@ export function MerchantShopPage() {
   const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
-    merchantShopService.get().then((result) => {
-      setShop(result)
-      setLoading(false)
-    }).catch(() => {
-      setLoading(false)
-      toast.error('Impossible de charger votre boutique.')
-    })
+    Promise.all([
+      merchantShopService.get()
+        .then(setShop)
+        .catch(() => toast.error('Impossible de charger votre boutique.')),
+      merchantCategoryService.list()
+        .then(setShopCategories)
+        .catch(() => toast.error('Impossible de charger les catégories.')),
+    ]).finally(() => setLoading(false))
   }, [])
 
   const handleSubmit = async (event) => {
@@ -59,7 +60,7 @@ export function MerchantShopPage() {
     }
   }
 
-  const openCreate = () => { setForm({ name: '', category: shopCategories[0], description: '', imageFile: null, imagePreview: '' }); setIsCreating(true); setIsEditing(false) }
+  const openCreate = () => { setForm({ name: '', category: '', description: '', imageFile: null, imagePreview: '' }); setIsCreating(true); setIsEditing(false) }
   const openEdit = () => { setForm({ id: shop.id, name: shop.name, category: shop.category, description: shop.description, imageFile: null, imagePreview: shop.shopImage || '' }); setIsEditing(true); setIsCreating(false) }
 
   if (loading) return <ShopSkeleton />
@@ -218,6 +219,7 @@ export function MerchantShopPage() {
           title={isCreating ? 'Créer ma boutique' : 'Modifier ma boutique'}
           subtitle={isCreating ? 'Renseignez les informations pour créer votre espace de vente.' : 'Mettez à jour les informations de votre boutique.'}
           form={form}
+          categories={shopCategories}
           setFormField={(name, value) => setForm((current) => ({ ...current, [name]: value }))}
           submitting={submitting}
           onSubmit={handleSubmit}
@@ -256,7 +258,7 @@ function ShopStatCard({ icon: Icon, label, value, tone, hint }) {
   )
 }
 
-function ShopForm({ title, subtitle, form, setFormField, submitting, onSubmit, onClose }) {
+function ShopForm({ title, subtitle, form, categories, setFormField, submitting, onSubmit, onClose }) {
   const handleImageChange = (event) => {
     const file = event.target.files?.[0]
     if (!file) return
@@ -295,8 +297,11 @@ function ShopForm({ title, subtitle, form, setFormField, submitting, onSubmit, o
           <label className="block">
             <span className="mb-1.5 block text-sm font-semibold text-base-content/80">Catégorie</span>
             <select value={form.category} onChange={(event) => setFormField('category', event.target.value)} className="select select-bordered w-full text-sm focus:border-brand focus:ring-2 focus:ring-brand/20">
-              {shopCategories.map((category) => (
-                <option key={category} value={category}>{category}</option>
+              <option value="" disabled>
+                {categories.length ? 'Sélectionner une catégorie' : 'Aucune catégorie disponible'}
+              </option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.name}>{category.name}</option>
               ))}
             </select>
           </label>

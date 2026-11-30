@@ -152,7 +152,6 @@ export default function NavBar({
             aria-label="BU-Market, retour à l'accueil"
             className="flex shrink-0 items-center gap-2.5 rounded-2xl transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base-100"
           >
-            <img src="/images/BM-logo.jpg" alt="" className="size-10 shrink-0 rounded-xl object-contain" />
             <span className="hidden flex-col leading-none sm:flex">
               <span className="text-[17px] font-extrabold tracking-tight text-base-content">
                 BU<span className="text-primary">Market</span>

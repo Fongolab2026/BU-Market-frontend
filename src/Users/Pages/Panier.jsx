@@ -59,7 +59,23 @@ export default function Panier() {
       await refresh()
       navigate('/commandes')
     } catch (error) {
-      toast.error(error.response?.data?.cart?.[0] || 'Impossible de confirmer la commande.')
+      const responseData = error.response?.data || {}
+      const detail = responseData.detail
+        || responseData.cart?.[0]
+        || responseData.payment?.[0]
+        || ''
+      const insufficientBalance = error.response?.status === 402
+        || responseData.code === 'insufficient_wallet_balance'
+        || String(detail).toLowerCase().includes('solde insuffisant')
+
+      if (insufficientBalance) {
+        toast.error(
+          'Solde insuffisant : approvisionnez votre portefeuille avant de payer cette commande.',
+          { duration: 6000 },
+        )
+      } else {
+        toast.error(detail || 'Impossible de confirmer la commande.')
+      }
     } finally {
       setBusy(false)
     }

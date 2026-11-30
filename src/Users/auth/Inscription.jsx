@@ -10,7 +10,6 @@ import {
   Lock,
   Mail,
   ShieldCheck,
-  Sparkles,
   Store,
   User,
 } from 'lucide-react'
@@ -106,10 +105,7 @@ export default function Inscription() {
         mark: <Store size={22} aria-hidden="true" />,
       }}
       heroBadge={
-        <>
-          <Sparkles size={15} className="text-accent" aria-hidden="true" />
-          Rejoignez notre communauté
-        </>
+        'Rejoignez notre communauté'
       }
       heroTitle="Votre shopping commence ici."
       heroText="Créez votre compte et profitez d'une expérience simple, personnalisée et pensée pour vos envies."
@@ -119,10 +115,8 @@ export default function Inscription() {
           Vos informations restent protégées
         </>
       }
-      eyebrow="Nouveau membre"
-      title="Créer un compte"
-      subtitle="Quelques informations suffisent pour commencer votre expérience."
-      heroMinHeight="lg:min-h-[700px]"
+      title="Nouveau membre"
+      heroMinHeight="lg:min-h-[560px]"
       formWidth="max-w-lg"
       backgroundImage="/images/hero/hero-2.jpg"
       alert={
@@ -141,11 +135,12 @@ export default function Inscription() {
         </>
       }
     >
-      <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
-        <div className="grid gap-5 sm:grid-cols-2">
+      <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
+        <div className="grid gap-3">
           <AuthField
             id="username"
             label="Nom d'utilisateur"
+            hideLabel
             icon={AtSign}
             type="text"
             name="username"
@@ -159,6 +154,7 @@ export default function Inscription() {
           <AuthField
             id="first_name"
             label="Prénom"
+            hideLabel
             icon={User}
             type="text"
             name="first_name"
@@ -174,6 +170,7 @@ export default function Inscription() {
         <AuthField
           id="email"
           label="Adresse e-mail"
+          hideLabel
           icon={Mail}
           type="email"
           name="email"
@@ -185,15 +182,11 @@ export default function Inscription() {
           required
         />
 
-        <div className="border-t border-base-200 pt-6">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-base-content/70">
-            Sécurité du compte
-          </h2>
-
-          <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-3">
             <AuthField
               id="password"
               label="Mot de passe"
+              hideLabel
               icon={Lock}
               type={showPassword ? 'text' : 'password'}
               name="password"
@@ -209,6 +202,7 @@ export default function Inscription() {
             <AuthField
               id="password_confirm"
               label="Confirmation"
+              hideLabel
               icon={Lock}
               type={showConfirmation ? 'text' : 'password'}
               name="password_confirm"
@@ -224,9 +218,9 @@ export default function Inscription() {
                 'la confirmation',
               )}
             />
-          </div>
+        </div>
 
-          {!errors.password_confirm && formData.password && formData.password_confirm && (
+        {!errors.password_confirm && formData.password && formData.password_confirm && (
             <p
               className={`mt-3 flex items-center gap-1.5 text-xs font-medium ${
                 passwordsMatch ? 'text-success' : 'text-base-content/50'
@@ -241,8 +235,7 @@ export default function Inscription() {
                 ? 'Les mots de passe correspondent'
                 : 'Les mots de passe ne correspondent pas encore'}
             </p>
-          )}
-        </div>
+        )}
 
         <button
           className="btn btn-primary h-12 w-full gap-2"

@@ -62,9 +62,8 @@ export default function UnifiedNavbar({ onOpenMenu }) {
           </button>
         )}
 
-        {/* Logo + titre — purement visuel (non cliquable) */}
+        {/* Nom du projet */}
         <div className="flex shrink-0 items-center gap-2" aria-label="BU-Market">
-          <img src="/images/BM-logo.jpg" alt="" className="size-10 shrink-0 rounded-lg object-contain" />
           <span className="hidden text-lg font-bold tracking-tight text-base-content sm:block">
             BU-<span className="text-primary">Market</span>
           </span>

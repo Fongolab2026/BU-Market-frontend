@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Bell, ChevronDown, LogOut, Package, Repeat, Settings, User } from 'lucide-react'
+import { Bell, ChevronDown, LogOut, Package, Repeat, Settings, User, WalletCards } from 'lucide-react'
 import { clearTokens } from '../../../services/api'
 
 /** Avatar + menu déroulant du compte connecté. */
@@ -85,6 +85,13 @@ export default function NavUserMenu({
           </div>
 
           <ul className="p-2 text-sm">
+            {authenticated && (
+              <li>
+                <Link to="/portefeuille" onClick={onClose} role="menuitem" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-base-content/80 transition-colors hover:bg-base-200 hover:text-primary">
+                  <WalletCards size={18} /> Mon portefeuille
+                </Link>
+              </li>
+            )}
             {isBuyer && (
               <li>
                 <Link

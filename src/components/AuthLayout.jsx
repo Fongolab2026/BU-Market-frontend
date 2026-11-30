@@ -46,6 +46,7 @@ export default function AuthLayout({
   alert,
   children,
   footer,
+  hideHeader = false,
 }) {
   const { isDark, toggleTheme } = useTheme()
 
@@ -132,19 +133,23 @@ export default function AuthLayout({
               {brand.label}
             </Link>
 
-            <header className="mb-7">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                {eyebrow}
-              </p>
-              <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-base-content sm:text-3xl">
-                {title}
-              </h1>
-              {subtitle && (
-                <p className="mt-2 text-sm leading-6 text-base-content/60">
-                  {subtitle}
-                </p>
-              )}
-            </header>
+            {!hideHeader && (
+              <header className="mb-7">
+                {eyebrow && (
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+                    {eyebrow}
+                  </p>
+                )}
+                <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-base-content sm:text-3xl">
+                  {title}
+                </h1>
+                {subtitle && (
+                  <p className="mt-2 text-sm leading-6 text-base-content/60">
+                    {subtitle}
+                  </p>
+                )}
+              </header>
+            )}
 
             {alert}
 

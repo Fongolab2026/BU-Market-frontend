@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { AdminLayout } from "../../pages/admin/components/AdminLayout.jsx";
 import { ProtectedRoute } from "../../pages/admin/components/ProtectedRoute.jsx";
 import { CategoriesPage } from "../../pages/admin/modules/categories/pages/CategoriesPage.jsx";
@@ -34,9 +34,21 @@ import Panier from "../Pages/Panier.jsx";
 import MesCommandes from "../Pages/MesCommandes.jsx";
 import Favoris from "../Pages/Favoris.jsx";
 import Notifications from "../Pages/Notifications.jsx";
+import WalletPage from "../Pages/WalletPage.jsx";
 
 function RequireUser() {
   return isAuthenticated() ? <Outlet /> : <Navigate to="/" replace />;
+}
+
+function RequireWalletLogin() {
+  const { loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) return null;
+  if (!isAuthenticated()) {
+    return <Navigate to="/connexion" state={{ from: location.pathname }} replace />;
+  }
+  return <WalletPage />;
 }
 
 function RequireBuyer() {
@@ -74,8 +86,11 @@ export const protectedRoutes = [
   { index: true, element: <DefaultEntry /> },
   {
     element: <RequireUser />,
-    children: [{ path: "favoris", element: <Favoris /> }],
+    children: [
+      { path: "favoris", element: <Favoris /> },
+    ],
   },
+  { path: "portefeuille", element: <RequireWalletLogin /> },
   {
     element: <RequireBuyer />,
     children: [

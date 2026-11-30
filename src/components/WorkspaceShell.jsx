@@ -171,9 +171,8 @@ export default function WorkspaceShell({
               <Menu className="size-5" />
             </button>
 
-            {/* Logo du projet — purement visuel (non cliquable) */}
+            {/* Nom du projet dans la barre supérieure */}
             <div className="flex min-w-0 items-center gap-3" aria-label="BU-Marché">
-              <img src="/images/BM-logo.jpg" alt="" className="size-9 shrink-0 rounded-lg object-contain" />
               <span className="hidden min-w-0 items-center gap-1 sm:flex">
                 <span className="text-lg font-extrabold tracking-tight text-base-content">BU-</span>
                 <span className="text-lg font-medium text-base-content/60">Marché</span>

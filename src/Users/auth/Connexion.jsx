@@ -1,16 +1,17 @@
-import { ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck, Sparkles, Store } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck, Store } from 'lucide-react'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthField from '../../components/AuthField.jsx'
 import AuthLayout from '../../components/AuthLayout.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
-import { authApi, setTokens } from '../../services'
+import { authApi, clearTokens, setTokens } from '../../services'
 import { extractApiError } from '../../utils/apiError.js'
 import { resolveRole } from '../../utils/roles.js'
 
 export default function Connexion() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [formData, setFormData] = useState({ email: '', password: '' })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -37,14 +38,22 @@ export default function Connexion() {
           profile = (await authApi.me()).data
         } catch (profileError) {
           console.error('profil après connexion:', profileError)
-          profile = { email: formData.email }
+          clearTokens()
+          setError('Impossible de vérifier le type de compte. Réessayez.')
+          return
         }
       }
       const role = resolveRole(profile)
+      if (role === 'admin') {
+        clearTokens()
+        setError('E-mail ou mot de passe incorrect')
+        return
+      }
       signIn({ ...profile, role })
       toast.success('Connexion réussie')
-      if (role === 'admin') {
-        navigate('/admin/tableau-de-bord', { replace: true })
+      const returnTo = location.state?.from
+      if (typeof returnTo === 'string' && returnTo.startsWith('/') && !returnTo.startsWith('//')) {
+        navigate(returnTo, { replace: true })
       } else if (role === 'merchant') {
         navigate('/marchand/tableau-de-bord', { replace: true })
       } else {
@@ -70,12 +79,7 @@ export default function Connexion() {
         label: 'BU-Market',
         mark: <Store size={22} aria-hidden="true" />,
       }}
-      heroBadge={
-        <>
-          <Sparkles size={15} className="text-accent" aria-hidden="true" />
-          Votre marketplace de confiance
-        </>
-      }
+      heroBadge="Votre marketplace de confiance"
       heroTitle="Retrouvez vos essentiels, simplement."
       heroText="Connectez-vous pour retrouver vos produits, vos favoris et une sélection pensée pour vous."
       heroFooter={

@@ -53,13 +53,13 @@ export default function Home() {
         />
         <HomeTrustStrip />
         <HomeCatalog catalog={catalog} />
-        <HomeValues />
         <Divider />
         <HomeShops
           shops={catalog.shops}
           loading={catalog.shopsLoading}
           loadError={catalog.shopsError}
         />
+        <HomeValues />
         <HomeAbout />
         <HomeTestimonials />
         <HomeContact />

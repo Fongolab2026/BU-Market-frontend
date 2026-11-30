@@ -91,7 +91,6 @@ src/
 ├── context/                   Auth, panier, thème
 ├── hooks/                     Hooks métier réutilisables
 ├── services/                  Accès API (un fichier par domaine)
-│   └── mocks/                 Données de démonstration
 ├── pages/
 │   ├── admin/                 Modules d'administration
 │   └── merchant/              Modules de l'espace vendeur
@@ -414,15 +413,11 @@ Endpoints : `endpoints.reviews` (`/favorites/reviews/`) et
 | `userService.js` | Utilisateurs, mot de passe |
 | `messageService.js` | Messagerie acheteur |
 | `notificationService.js` | Notifications |
-| `mockMerchantService.js` | Mode démo vendeur (sans backend) |
 
 Les modules admin/merchant possèdent en plus leurs services locaux
 (`modules/*/services/`) : par exemple
 `admin/modules/reviews/services/avisService.js`, qui fusionne les avis
 produits et les avis de boutiques derrière un champ `type`.
-
-`services/mocks/merchantMockData.js` contient les données du mode démo : le
-service les clone au démarrage pour conserver un état mutable local.
 
 ---
 
@@ -517,7 +512,7 @@ Règles :
 | Service | camelCase | `productService.js` |
 | Constante | UPPER_SNAKE_CASE | `PRODUCTS_PER_PAGE` |
 | Fonction / variable | camelCase | `handleSubmit` |
-| Fichier de données | camelCase | `merchantMockData.js` |
+| Fichier de données | camelCase | `burundiLocations.js` |
 
 ### Imports et exports
 

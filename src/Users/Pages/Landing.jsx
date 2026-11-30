@@ -8,7 +8,6 @@ import {
   Quote,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Star,
   Store,
   Truck,
@@ -163,8 +162,7 @@ export default function Landing() {
           <div className="absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-accent/25 blur-3xl" aria-hidden="true" />
 
           <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 py-16 sm:gap-8 sm:px-6 sm:py-20 md:py-32">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium backdrop-blur">
-              <Sparkles size={16} className="text-accent" aria-hidden="true" />
+            <span className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium backdrop-blur">
               La marketplace n°1 au Burundi
             </span>
 
